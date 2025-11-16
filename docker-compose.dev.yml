@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  horses-app-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: horses-racing-app-dev
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=development
+
